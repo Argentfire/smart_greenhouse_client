@@ -1,0 +1,40 @@
+<div id="control-panel" class="control-panel-container">
+  <div id="irrigation-humidification" class="water-control-panel">
+    <div class="sensors-container">
+      <h3>Soil Moisture Sensors</h3>
+      <div *ngFor="let sensor of soilMoistureSensors">
+        <p>Sensor Id: {{sensor.id}}</p>
+        <p>Sensor Name: {{sensor.name}}</p>
+        <p>Sensor Index: {{sensor.index}}</p>
+        <p>Sensor Number: {{sensor.sensorNumber}}</p>
+      </div>
+      <hr>
+      <div class="sensors-summed-data">
+        <p></p>
+        <p></p>
+        <p></p>
+      </div>
+    </div>
+    <div class="control-panel">
+      <section>
+        <h3>Toggle Irrigation</h3>
+        <mat-slide-toggle>Toggle Irrigation</mat-slide-toggle>
+        <!-- <mat-button-toggle-group name="favoriteColor" aria-label="Favorite Color">
+          <mat-button-toggle value="red">On</mat-button-toggle>
+          <mat-button-toggle value="green">Off</mat-button-toggle>
+        </mat-button-toggle-group> -->
+      </section>
+    </div>
+  </div>
+
+  <div id="temperature-control" class="air-control-panel">
+    <div class="sensors-container">
+      <h3></h3>
+    </div>
+
+    <div class="control-panel">
+      <label>Windows :{{windowsOpened ? "true": "false"}}</label><br>
+      <mat-slide-toggle [(ngModel)]="windowsOpened">{{windowsOpened}}</mat-slide-toggle>
+    </div>
+  </div>
+</div>

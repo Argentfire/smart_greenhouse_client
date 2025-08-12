@@ -1,0 +1,3 @@
+<div id="sensors-list" class="sensors-list">
+  <app-sensor-card *ngFor="let sensor of sensors" [sensor]="sensor" (click)="onSensorClick(sensor)"></app-sensor-card>
+</div>
