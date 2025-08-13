@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SensorService } from '../../../@services/sensor.service/sensor-service.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
+import { IrrigationSystemComponent } from '../irrigation-system/irrigation-system.component';
 
 @Component({
   selector: 'app-control-panel',
   standalone: true,
-  imports: [CommonModule, MatSlideToggleModule, FormsModule],
+  imports: [CommonModule, MatSlideToggleModule, FormsModule, IrrigationSystemComponent],
   templateUrl: './control-panel.component.html',
   styleUrl: './control-panel.component.scss',
   schemas: [],

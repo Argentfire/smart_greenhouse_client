@@ -1,0 +1,38 @@
+<div>
+  <p>Irrigation System</p>
+  <hr>
+  <p>Soil Moisture: {{5}}%</p>
+  <p>Data from all sensors<mat-icon aria-hidden="false" aria-label="Example info icon" svgIcon="info-icon"></mat-icon>
+  </p>
+  <hr>
+  <section>
+    <mat-slide-toggle [(ngModel)]="irrigationManualOverride">
+      Manual Override
+    </mat-slide-toggle><br>
+    <mat-slide-toggle [(ngModel)]="irrigationStarted">
+      {{irrigationStarted ? "Stop" : "Start"}} Irrigation
+    </mat-slide-toggle><br><br>
+  </section>
+
+  <section>
+    Irrigation start at soil moisture percentage: {{irrigationStartAt}}%<br>
+    0%
+    <mat-slider class="example-margin" [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
+      [showTickMarks]="false">
+      <input matSliderThumb [(ngModel)]="irrigationStartAt" #slider>
+    </mat-slider>
+    <!-- <mat-slider min="0" max="10000" [(ngModel)]="irrigationStartAt"></mat-slider> -->
+    100%
+  </section>
+
+  <section>
+    Irrigation stop at soil moisture percentage: {{irrigationStopAt}}%<br>
+    0%
+    <mat-slider class="example-margin" [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
+      [showTickMarks]="false">
+      <input matSliderThumb [(ngModel)]="irrigationStopAt" #slider>
+    </mat-slider>
+    <!-- <mat-slider min="0" max="10000" [(ngModel)]="irrigationStartAt"></mat-slider> -->
+    100%
+  </section>
+</div>
