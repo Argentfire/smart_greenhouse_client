@@ -1,4 +1,5 @@
 /* You can add global styles to this file, and also import other style files */
+@use "@angular/material" as mat;
 @import "@angular/material/prebuilt-themes/indigo-pink.css";
 
 @import 'ngx-toastr/toastr';
@@ -8,18 +9,62 @@
   top: 15%;
 }
 
+// Customize the entire app. Change :root to your selector if you want to scope the styles.
+:root {
+  @include mat.slider-overrides(
+    (
+      active-track-color: white,
+      inactive-track-color: white,
+    )
+  );
+}
+html .mat-mdc-slide-toggle.mat-accent {
+  --mdc-switch-selected-focus-state-layer-color: #3f51b5;
+  --mdc-switch-selected-handle-color: #3f51b5;
+  --mdc-switch-selected-hover-state-layer-color: #3f51b5;
+  --mdc-switch-selected-pressed-state-layer-color: #3f51b5;
+  --mdc-switch-selected-focus-handle-color: #3f51b5;
+  --mdc-switch-selected-hover-handle-color: #3f51b5;
+  --mdc-switch-selected-pressed-handle-color: #3f51b5;
+  --mdc-switch-selected-focus-track-color: lightblue;
+  --mdc-switch-selected-hover-track-color: lightblue;
+  --mdc-switch-selected-pressed-track-color: lightblue;
+  --mdc-switch-selected-track-color: lightblue;
+}
 
-@media (min-width:320px)  {
+@media (min-width: 320px) {
   /* smartphones, iPhone, portrait 480x320 phones */
 }
-@media (min-width:481px)  { /* portrait e-readers (Nook/Kindle), smaller tablets @ 600 or @ 640 wide. */ }
-@media (min-width:641px)  { /* portrait tablets, portrait iPad, landscape e-readers, landscape 800x480 or 854x480 phones */ }
-@media (min-width:961px)  { /* tablet, landscape iPad, lo-res laptops ands desktops */ }
-@media (min-width:1025px) { /* big landscape tablets, laptops, and desktops */ }
-@media (min-width:1281px) { /* hi-res laptops and desktops */ }
+@media (min-width: 481px) {
+  /* portrait e-readers (Nook/Kindle), smaller tablets @ 600 or @ 640 wide. */
+}
+@media (min-width: 641px) {
+  /* portrait tablets, portrait iPad, landscape e-readers, landscape 800x480 or 854x480 phones */
+}
+@media (min-width: 961px) {
+  /* tablet, landscape iPad, lo-res laptops ands desktops */
+}
+@media (min-width: 1025px) {
+  /* big landscape tablets, laptops, and desktops */
+}
+@media (min-width: 1281px) {
+  /* hi-res laptops and desktops */
+}
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
