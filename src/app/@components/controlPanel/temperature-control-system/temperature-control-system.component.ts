@@ -20,6 +20,8 @@ import { MatSliderModule } from '@angular/material/slider';
   styleUrl: './temperature-control-system.component.scss',
 })
 export class TemperatureControlSystemComponent {
+  currentTemperature?: number;
+  currentHumidity?: number;
   temperatureControlManualOverride?: boolean;
   windowsOpened?: boolean;
   openWindowsAtTemperature?: number;
@@ -37,6 +39,8 @@ export class TemperatureControlSystemComponent {
   }
 
   private initPropertyValues() {
+    this.currentTemperature = 0;
+    this.currentHumidity = 0;
     this.temperatureControlManualOverride = false;
     this.windowsOpened = false;
     this.openWindowsAtTemperature = 0;

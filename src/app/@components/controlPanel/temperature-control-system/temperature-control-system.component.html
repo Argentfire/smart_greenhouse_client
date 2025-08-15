@@ -1,8 +1,8 @@
 <div class="temperature-control-system-container">
   <p class="temperature-control-system-title">Temperature Control System</p>
   <hr class="separator">
-  <p>Temperature</p>
-  <p>Air humidity:</p>
+  <p>Temperature: {{currentTemperature}}°C</p>
+  <p>Air humidity: {{currentHumidity}}%</p>
   <hr class="separator">
 
   <section class="temperature-control-system-section">
@@ -15,7 +15,7 @@
   </section>
 
   <section class="temperature-control-system-section">
-    Open windows at: {{openWindowsAtTemperature}}*C<br>
+    Open windows at: {{openWindowsAtTemperature}}°C<br>
     0%
     <mat-slider [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
       [showTickMarks]="false">
@@ -25,7 +25,7 @@
   </section>
 
   <section class="temperature-control-system-section">
-    Close windows at: {{closeWindowsAtTemperature}}*C<br>
+    Close windows at: {{closeWindowsAtTemperature}}°C<br>
     0%
     <mat-slider [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
       [showTickMarks]="false">
