@@ -1,9 +1,9 @@
 <div class="irrigation-system-container">
   <p>Irrigation System</p>
   <hr class="separator">
-  <p>Soil Moisture: {{5}}%</p>
+  <p>Soil Moisture: {{soilMoisture}}%</p>
   <p>Data from all sensors
-    <mat-icon>info</mat-icon>
+    <mat-icon matTooltip="{{allSensorsDataTooltip}}">info</mat-icon>
   </p>
   <hr class="separator">
   <section>

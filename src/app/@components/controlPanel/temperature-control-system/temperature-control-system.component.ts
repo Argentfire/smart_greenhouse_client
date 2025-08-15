@@ -1,6 +1,7 @@
 import { Component, ChangeDetectionStrategy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { SensorService } from '../../../@services/sensor.service/sensor-service.service';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -31,11 +32,21 @@ export class TemperatureControlSystemComponent {
   humidifierStartAt?: number;
   humidifierStopAt?: number;
 
-  constructor(
-    private matIconRegistry: MatIconRegistry,
-    private domSanitizer: DomSanitizer
-  ) {
+  constructor(private sensorService: SensorService) {
     this.initPropertyValues();
+  }
+  
+  ngOnInit() {
+
+    this.sensorService.getAirSensor().subscribe((data: any) => {
+      if (data) {
+        debugger
+        this.currentTemperature = data.result.temperature;
+        this.currentHumidity = data.result.humidity;
+      }
+    });
+
+    this.sensorService.getHumidifierStatus().subscribe((data: any) => {});
   }
 
   private initPropertyValues() {
