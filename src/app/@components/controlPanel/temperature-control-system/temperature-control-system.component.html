@@ -1,1 +1,66 @@
-<p>temperature-control-system works!</p>
+<div class="temperature-control-system-container">
+  <p class="temperature-control-system-title">Temperature Control System</p>
+  <hr class="separator">
+  <p>Temperature</p>
+  <p>Air humidity:</p>
+  <hr class="separator">
+
+  <section class="temperature-control-system-section">
+    <mat-slide-toggle class="slide-button" [(ngModel)]="temperatureControlManualOverride" >
+      <label class="mat-slide-toggle-label">Manual override temperature control</label>
+    </mat-slide-toggle><br><br>
+    <mat-slide-toggle class="slide-button" [disabled]="!temperatureControlManualOverride" [(ngModel)]="windowsOpened">
+      <label class="mat-slide-toggle-label">{{windowsOpened ? "Close" : "Open"}} Windows</label>
+    </mat-slide-toggle><br><br>
+  </section>
+
+  <section class="temperature-control-system-section">
+    Open windows at: {{openWindowsAtTemperature}}*C<br>
+    0%
+    <mat-slider [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
+      [showTickMarks]="false">
+      <input matSliderThumb  #slider [(ngModel)]="openWindowsAtTemperature" >
+    </mat-slider>
+    100%
+  </section>
+
+  <section class="temperature-control-system-section">
+    Close windows at: {{closeWindowsAtTemperature}}*C<br>
+    0%
+    <mat-slider [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
+      [showTickMarks]="false">
+      <input matSliderThumb  #slider [(ngModel)]="closeWindowsAtTemperature" >
+    </mat-slider>
+    100%
+  </section>
+
+  <section class="temperature-control-system-section">
+    <mat-slide-toggle class="slide-button" [(ngModel)]="humidityControlManualOverride">
+      <label class="mat-slide-toggle-label">Manual override air humidity control</label>
+    </mat-slide-toggle><br><br>
+    <mat-slide-toggle class="slide-button"
+    [(ngModel)]="isHumidifierStarted" [disabled]="!humidityControlManualOverride">
+      <label class="mat-slide-toggle-label">{{isHumidifierStarted ? "Stop" : "Start"}} humidifier</label>
+    </mat-slide-toggle><br><br>
+  </section>
+
+  <section class="temperature-control-system-section">
+    Start humidifier at: {{humidifierStartAt}}*C<br>
+    0%
+    <mat-slider [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
+      [showTickMarks]="false">
+      <input matSliderThumb  #slider [(ngModel)]="humidifierStartAt" >
+    </mat-slider>
+    100%
+  </section>
+
+  <section class="temperature-control-system-section">
+    Stop humidifier at: {{humidifierStopAt}}*C<br>
+    0%
+    <mat-slider [disabled]="false" [max]="100" [min]="0" [step]="1" [discrete]="false"
+      [showTickMarks]="false">
+      <input matSliderThumb  #slider [(ngModel)]="humidifierStopAt" >
+    </mat-slider>
+    100%
+  </section>
+</div>

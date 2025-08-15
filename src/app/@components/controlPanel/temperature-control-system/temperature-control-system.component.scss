@@ -1,0 +1,15 @@
+.temperature-control-system-container {
+  background-color: rgb(70, 70, 70);
+  padding: 10px 25px;
+  color: white;
+
+  .mat-slide-toggle-label {
+    color: white;
+  }
+
+  mat-slider {
+    input {
+      inactive-track-color: white;
+    }
+  }
+}
