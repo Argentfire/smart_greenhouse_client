@@ -16,9 +16,7 @@ import { Component } from '@angular/core';
       <mat-drawer-content>
         <!-- Main content -->
         <div class="header-bar">
-          <button class="material-symbols-outlined" (click)="drawer.toggle()">
-            menu
-          </button>
+          <mat-icon (click)="drawer.toggle()">menu</mat-icon>
         </div>
         <router-outlet></router-outlet>
       </mat-drawer-content>
@@ -45,13 +43,7 @@ import { Component } from '@angular/core';
         padding: 1rem;
         height: 15px;
       }
-      .material-symbols-outlined {
-        background: transparent;
-        color: white;
-        border: none;
-        fontsize: 24pt;
-      }
-      .material-symbols-outlined:hover {
+      .mat-icon:hover {
         cursor: pointer;
       }
     `,
