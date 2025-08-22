@@ -1,8 +1,14 @@
 <div class="temperature-control-system-container">
   <p class="temperature-control-system-title">Temperature Control System</p>
   <hr class="separator">
-  <p>Temperature: {{currentTemperature}}°C</p>
-  <p>Air humidity: {{currentHumidity}}%</p>
+  <p>
+    Temperature: {{currentTemperature}}°C
+    <mat-icon id="temperature-warning-icon" class="warning-icon" *ngIf="currentTemperature == null">warning</mat-icon>
+  </p>
+  <p>
+    Air humidity: {{currentHumidity}}%
+    <mat-icon id="temperature-warning-icon" class="warning-icon" *ngIf="currentHumidity == null">warning</mat-icon>
+  </p>
   <hr class="separator">
 
   <section class="temperature-control-system-section">

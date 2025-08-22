@@ -1,7 +1,10 @@
 <div class="irrigation-system-container">
   <p>Irrigation System</p>
   <hr class="separator">
-  <p>Soil Moisture: {{soilMoisture}}%</p>
+  <p>
+    Soil Moisture: {{soilMoisture}}%
+    <mat-icon id="temperature-warning-icon" class="warning-icon" *ngIf="soilMoisture == null">warning</mat-icon>
+  </p>
   <p>Data from all sensors
     <mat-icon matTooltip="{{allSensorsDataTooltip}}">info</mat-icon>
   </p>
