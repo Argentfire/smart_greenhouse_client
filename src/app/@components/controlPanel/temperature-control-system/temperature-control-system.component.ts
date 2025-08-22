@@ -35,12 +35,11 @@ export class TemperatureControlSystemComponent {
   constructor(private sensorService: SensorService) {
     this.initPropertyValues();
   }
-  
+
   ngOnInit() {
 
     this.sensorService.getAirSensor().subscribe((data: any) => {
       if (data) {
-        debugger
         this.currentTemperature = data.result.temperature;
         this.currentHumidity = data.result.humidity;
       }
