@@ -1,5 +1,17 @@
-<mat-toolbar color="primary">
-    <button mat-button [routerLink]="['/']">Home</button>
-    <button mat-button [routerLink]="['/sensors']">Sensors</button>
-    <button mat-button [routerLink]="['/control-panel']">Control Panel</button>
-  </mat-toolbar>
+<mat-drawer-container class="drawer-container">
+  <mat-drawer #drawer mode="side" opened>
+    <nav>
+      <a mat-button routerLink="/">Home</a>
+      <a mat-button routerLink="/sensors">Sensors</a>
+      <a mat-button routerLink="/control-panel">Control Panel</a>
+    </nav>
+  </mat-drawer>
+
+  <mat-drawer-content>
+    <div class="header-bar">
+      <mat-icon (click)="drawer.toggle()">menu</mat-icon>
+      <span>{{ currentView }}</span>
+    </div>
+    <router-outlet></router-outlet>
+  </mat-drawer-content>
+</mat-drawer-container>

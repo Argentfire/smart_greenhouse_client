@@ -1,0 +1,37 @@
+.drawer-container {
+  height: 100vh;
+}
+mat-drawer {
+  width: 250px;
+  padding: 1rem;
+  background: rgb(70, 70, 70);
+}
+
+mat-drawer-content {
+  .header-bar {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 5px;
+    align-items: center;
+  }
+}
+
+nav a {
+  display: block;
+  margin-bottom: 1rem;
+  color: white;
+}
+.header-bar {
+  background: rgb(70, 70, 70);
+  color: white;
+  padding: 1.12rem;
+  height: 15px;
+}
+.mat-icon {
+  padding: 5px;
+  font-weight: bold;
+}
+.mat-icon:hover {
+  cursor: pointer;
+}
