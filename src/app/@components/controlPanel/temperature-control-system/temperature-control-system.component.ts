@@ -1,4 +1,9 @@
-import { Component, ChangeDetectionStrategy, OnInit } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  OnInit,
+  OnDestroy,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SensorService } from '../../../@services/sensor.service/sensor-service.service';
@@ -6,6 +11,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule, MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
 import { MatSliderModule } from '@angular/material/slider';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'temperature-control-system',
@@ -20,7 +26,7 @@ import { MatSliderModule } from '@angular/material/slider';
   templateUrl: './temperature-control-system.component.html',
   styleUrl: './temperature-control-system.component.scss',
 })
-export class TemperatureControlSystemComponent {
+export class TemperatureControlSystemComponent implements OnInit, OnDestroy {
   currentTemperature?: number;
   currentHumidity?: number;
   temperatureControlManualOverride?: boolean;
@@ -31,21 +37,25 @@ export class TemperatureControlSystemComponent {
   isHumidifierStarted?: boolean;
   humidifierStartAt?: number;
   humidifierStopAt?: number;
+  subscription: Subscription;
 
   constructor(private sensorService: SensorService) {
     this.initPropertyValues();
+    this.subscription = interval(999999).subscribe(() => {});
   }
 
   ngOnInit() {
-
-    this.sensorService.getAirSensor().subscribe((data: any) => {
-      if (data) {
-        this.currentTemperature = data.result.temperature;
-        this.currentHumidity = data.result.humidity;
-      }
-    });
+    this.getWindowStatus();
+    this.startTimer(30000);
 
     this.sensorService.getHumidifierStatus().subscribe((data: any) => {});
+  }
+
+  startTimer(timerInterval: number) {
+    this.subscription = interval(timerInterval)
+      .subscribe(() => {
+        this.getWindowStatus();
+      });
   }
 
   private initPropertyValues() {
@@ -59,5 +69,14 @@ export class TemperatureControlSystemComponent {
     this.isHumidifierStarted = false;
     this.humidifierStartAt = 0;
     this.humidifierStopAt = 0;
+  }
+
+  private async getWindowStatus() {
+    const result: any = (await this.sensorService.getWindowStatus());
+    this.windowsOpened = result.response === '1' ? true : false;
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe();
   }
 }

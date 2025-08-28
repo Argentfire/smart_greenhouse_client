@@ -18,6 +18,7 @@
     <mat-slide-toggle class="slide-button" [disabled]="!temperatureControlManualOverride" [(ngModel)]="windowsOpened">
       <label class="mat-slide-toggle-label">{{windowsOpened ? "Close" : "Open"}} Windows</label>
     </mat-slide-toggle><br><br>
+    <label>Windows: {{windowsOpened ? "Open" : "Closed"}}</label><br><br>
   </section>
 
   <section class="temperature-control-system-section">
