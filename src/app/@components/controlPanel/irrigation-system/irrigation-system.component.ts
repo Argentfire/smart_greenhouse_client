@@ -1,4 +1,10 @@
-import { Component, ChangeDetectionStrategy, OnInit } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  OnInit,
+  OnDestroy,
+  AfterViewInit,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SensorService } from '../../../@services/sensor.service/sensor-service.service';
@@ -6,6 +12,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'irrigation-system',
@@ -21,7 +28,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
   templateUrl: './irrigation-system.component.html',
   styleUrl: './irrigation-system.component.scss',
 })
-export class IrrigationSystemComponent {
+export class IrrigationSystemComponent
+  implements OnInit, AfterViewInit, OnDestroy
+{
   soilMoisture?: number;
   soilMoistureSensors?: any[];
   allSensorsDataTooltip?: string;
@@ -30,34 +39,68 @@ export class IrrigationSystemComponent {
   showDataAsPercentage?: boolean;
   irrigationStartAt?: number;
   irrigationStopAt?: number;
+  subscription: Subscription;
 
   constructor(private sensorService: SensorService) {
     this.initPropertyValues();
+    this.subscription = interval(999999).subscribe(() => {});
   }
 
-  ngOnInit() {
-    this.sensorService.getSoilMoistureSensors().subscribe((data: any) => {
-      if (data) {
-        this.soilMoistureSensors = data;
+  ngOnInit(): void {}
+
+  async ngAfterViewInit() {
+    setTimeout(async () => {
+      await this.getSoilMoistureSensorData();
+      this.startTimer(30000);
+    }, 1500);
+  }
+
+  startTimer(timerInterval: number) {
+    this.subscription = interval(timerInterval) // Emit every 1 second
+      .subscribe(() => {
+        // Your function to be executed every second
+        this.getSoilMoistureSensorData();
+      });
+  }
+
+  onIrrigationToggle() {
+    if (this.irrigationStarted) {
+      this.sensorService.startIrrigation().subscribe((data: any) => {});
+    } else {
+      this.sensorService.stopIrrigation().subscribe((data: any) => {});
+    }
+  }
+
+  private async getSoilMoistureSensorData() {
+    const data = await this.sensorService.getSoilMoisture<any>();
+    if (data) {
+      if (data.success) {
+        const soilMoistureDataReading: number[] = data.message.map(
+          (item: any) => item.moistureLevel
+        );
+        this.soilMoistureSensors = data.message;
         this.setSoilMoistureSensorsTooltipData();
-        const soilMoistureDataReading: number[] = data.map((item: any) => item.moistureLevel);
         let averageMoistureLevel: number = 0;
 
-        for(let reading of soilMoistureDataReading) {
+        for (let reading of soilMoistureDataReading) {
           averageMoistureLevel += reading;
         }
-        averageMoistureLevel = averageMoistureLevel / soilMoistureDataReading.length;
+        averageMoistureLevel =
+          averageMoistureLevel / soilMoistureDataReading.length;
         this.soilMoisture = averageMoistureLevel;
       }
-    });
+    }
+  }
 
-    this.sensorService.getIrrigationStatus().subscribe((data: any) => {});
-
+  async refreshSoilMoistureData() {
+    await this.getSoilMoistureSensorData();
   }
 
   private setSoilMoistureSensorsTooltipData() {
     if (this.soilMoistureSensors && this.soilMoistureSensors.length > 0) {
-      this.allSensorsDataTooltip = this.soilMoistureSensors.map(sensor => `Sensor ID: ${sensor.id}, Moisture Level: ${sensor.moistureLevel}`).join('\n');
+      this.allSensorsDataTooltip = this.soilMoistureSensors
+        .map((sensor) => `Moisture Level: ${sensor.moistureLevel}`)
+        .join('\n');
     } else {
       this.allSensorsDataTooltip = 'No data from sensors';
     }
@@ -71,5 +114,9 @@ export class IrrigationSystemComponent {
     this.showDataAsPercentage = false;
     this.irrigationStartAt = 0;
     this.irrigationStopAt = 0;
+  }
+
+  ngOnDestroy() {
+    this.subscription.unsubscribe(); // Clean up subscription on destroy
   }
 }

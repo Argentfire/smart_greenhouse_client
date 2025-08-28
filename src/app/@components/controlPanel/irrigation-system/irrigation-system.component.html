@@ -4,16 +4,17 @@
   <p>
     Soil Moisture: {{soilMoisture}}%
     <mat-icon id="temperature-warning-icon" class="warning-icon" *ngIf="soilMoisture == null">warning</mat-icon>
+    <mat-icon (click)="refreshSoilMoistureData()">refresh</mat-icon>
   </p>
   <p>Data from all sensors
-    <mat-icon matTooltip="{{allSensorsDataTooltip}}">info</mat-icon>
+    <mat-icon matTooltip="{{allSensorsDataTooltip}}" matTooltipClass="multiline-tooltip">info</mat-icon>
   </p>
   <hr class="separator">
   <section>
     <mat-slide-toggle [(ngModel)]="irrigationManualOverride">
       <label class="mat-slide-toggle-label">Manual Override</label>
     </mat-slide-toggle><br>
-    <mat-slide-toggle [(ngModel)]="irrigationStarted">
+    <mat-slide-toggle [(ngModel)]="irrigationStarted" (change)="onIrrigationToggle()">
       <label class="mat-slide-toggle-label">{{irrigationStarted ? "Stop" : "Start"}} Irrigation</label>
     </mat-slide-toggle><br><br>
   </section>
