@@ -1,16 +1,20 @@
 .sensors-list {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   justify-content: flex-start;
-  gap: 30px;
-  padding-top: 20px;
+  gap: 15px;
+  // padding-top: 20px;
   padding-left: 10px;
   background-color: rgb(44, 44, 44);
-  height: 100%;
+  // height: 100%;
 
-  // display: flex;
-  // flex-wrap: wrap;
-  // justify-content: start;
-  // gap: 20px;
-  // padding: 20px;
+  .section-title {
+    color: white;
+  }
+  .sensor-cards {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
 }

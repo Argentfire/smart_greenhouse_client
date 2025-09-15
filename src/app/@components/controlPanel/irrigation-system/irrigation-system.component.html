@@ -11,13 +11,16 @@
   </p>
   <hr class="separator">
   <section>
-    <mat-slide-toggle [(ngModel)]="irrigationManualOverride">
+    <mat-slide-toggle [(ngModel)]="irrigationManualOverride" (change)="onIrrigationManualOverrideToggle()">
       <label class="mat-slide-toggle-label">Manual Override</label>
     </mat-slide-toggle><br>
-    <mat-slide-toggle [(ngModel)]="irrigationStarted" (change)="onIrrigationToggle()">
+    <mat-slide-toggle [disabled]="!irrigationManualOverride" [(ngModel)]="irrigationStarted" (change)="onIrrigationToggle()">
       <label class="mat-slide-toggle-label">{{irrigationStarted ? "Stop" : "Start"}} Irrigation</label>
     </mat-slide-toggle><br><br>
+    <label>Irrigation: {{irrigationStarted ? "Started" : "Stopped"}}</label><br><br>
   </section>
+
+  <hr>
 
   <section>
     Irrigation start at soil moisture percentage: {{irrigationStartAt}}%<br>
@@ -37,5 +40,8 @@
       <input matSliderThumb [(ngModel)]="irrigationStopAt" #slider>
     </mat-slider>
     100%
+    <button mat-button="filled" class="apply-changes-button" (click)="applyChanges()">Apply Changes</button>
   </section>
+
+
 </div>

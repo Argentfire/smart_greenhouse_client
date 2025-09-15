@@ -1,3 +1,17 @@
 <div id="sensors-list" class="sensors-list">
-  <app-sensor-card *ngFor="let sensor of sensors" [sensor]="sensor" (click)="onSensorClick(sensor)"></app-sensor-card>
+  <section class="sensor-section">
+    <h2 class="section-title">Soil Moisture Sensors</h2>
+    <div class="sensor-cards">
+      <app-soil-moisture-sensor-card *ngFor="let sensor of soilMoistureSensors" [sensor]="sensor">
+      </app-soil-moisture-sensor-card>
+    </div>
+  </section>
+
+  <section class="sensor-section">
+    <h2 class="section-title">Temperature Sensors</h2>
+    <div class="sensor-cards">
+      <app-temperature-sensor-card *ngFor="let sensor of temperatureSensors" [sensor]="sensor">
+      </app-temperature-sensor-card>
+    </div>
+  </section>
 </div>

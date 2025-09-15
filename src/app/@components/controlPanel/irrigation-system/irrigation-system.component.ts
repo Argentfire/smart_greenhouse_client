@@ -12,6 +12,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatIconModule } from '@angular/material/icon';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatButtonModule } from '@angular/material/button';
 import { interval, Subscription } from 'rxjs';
 
 @Component({
@@ -24,6 +25,7 @@ import { interval, Subscription } from 'rxjs';
     MatIconModule,
     MatSliderModule,
     MatTooltipModule,
+    MatButtonModule,
   ],
   templateUrl: './irrigation-system.component.html',
   styleUrl: './irrigation-system.component.scss',
@@ -51,16 +53,20 @@ export class IrrigationSystemComponent
   async ngAfterViewInit() {
     setTimeout(async () => {
       await this.getSoilMoistureSensorData();
+      await this.getIrrigationAutomationConfiguration();
       this.startTimer(30000);
     }, 1500);
   }
 
   startTimer(timerInterval: number) {
-    this.subscription = interval(timerInterval) // Emit every 1 second
+    this.subscription = interval(timerInterval)
       .subscribe(() => {
-        // Your function to be executed every second
         this.getSoilMoistureSensorData();
       });
+  }
+
+  onIrrigationManualOverrideToggle() {
+    this.sensorService.toggleIrrigationManualOverride();
   }
 
   onIrrigationToggle() {
@@ -72,7 +78,7 @@ export class IrrigationSystemComponent
   }
 
   private async getSoilMoistureSensorData() {
-    const data = await this.sensorService.getSoilMoisture<any>();
+    const data = await this.sensorService.getSoilMoistureSensors<any>();
     if (data) {
       if (data.success) {
         const soilMoistureDataReading: number[] = data.message.map(
@@ -88,6 +94,17 @@ export class IrrigationSystemComponent
         averageMoistureLevel =
           averageMoistureLevel / soilMoistureDataReading.length;
         this.soilMoisture = averageMoistureLevel;
+      }
+    }
+  }
+
+  private async getIrrigationAutomationConfiguration() {
+    const data = await this.sensorService.getIrrigationConfiguration<any>();
+    if (data) {
+      if (data.success) {
+        const config = data.result;
+        this.irrigationStartAt = config.irrigationStartAt;
+        this.irrigationStopAt = config.irrigationStopAt;
       }
     }
   }
@@ -114,6 +131,15 @@ export class IrrigationSystemComponent
     this.showDataAsPercentage = false;
     this.irrigationStartAt = 0;
     this.irrigationStopAt = 0;
+  }
+
+  applyChanges() {
+    const settings = {
+      irrigationStartAt: this.irrigationStartAt,
+      irrigationStopAt: this.irrigationStopAt,
+    };
+
+    this.sensorService.setIrrigationSystemSettings(settings);
   }
 
   ngOnDestroy() {

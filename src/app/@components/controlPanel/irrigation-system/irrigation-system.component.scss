@@ -1,25 +1,21 @@
 .irrigation-system-container {
-  // border: 1px solid black;
   background-color: rgb(70, 70, 70);
-  padding: 10px 25px;
-  width: 346px;
-  height: 353px;
+  padding: 25px;
   color: white;
+  width: 346px;
 
   .mat-slide-toggle-label {
     color: white;
   }
 
-  ::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-bar {
-  background-color: cyan !important;
-}
-
-::ng-deep .mat-slide-toggle.mat-checked .mat-slide-toggle-thumb {
-  background-color: cyan !important;
-}
-
-
   .warning-icon {
     color: orange;
+  }
+
+  .apply-changes-button {
+    margin-top: 20px;
+    background-color: #3f51b5;
+    color: white;
+    width: 100%;
   }
 }
