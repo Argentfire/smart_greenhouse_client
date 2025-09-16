@@ -143,6 +143,6 @@ export class IrrigationSystemComponent
   }
 
   ngOnDestroy() {
-    this.subscription.unsubscribe(); // Clean up subscription on destroy
+    this.subscription.unsubscribe();
   }
 }

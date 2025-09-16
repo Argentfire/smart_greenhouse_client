@@ -1,9 +1,8 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SoilMoistureSensorCardComponent } from './sensor-cards/soil-moisture-sensor-card/soil-moisture-sensor-card.component';
 import { TemperatureSensorCardComponent } from './sensor-cards/temperature-sensor-card/temperature-sensor-card.component';
 import { SensorService } from '../../@services/sensor.service/sensor-service.service';
-import { Router } from '@angular/router';
 import { NavigationService } from '../../@services/navigation.service';
 import { SoilMoistureSensor } from '../../@models/soilMoistureSensor';
 import { TemperatureSensor } from '../../@models/temperatureSensor';
@@ -19,13 +18,12 @@ import { TemperatureSensor } from '../../@models/temperatureSensor';
   templateUrl: './sensors.component.html',
   styleUrl: './sensors.component.scss',
 })
-export class SensorsComponent {
+export class SensorsComponent implements OnInit  {
   soilMoistureSensors: SoilMoistureSensor[];
   temperatureSensors: TemperatureSensor[];
 
   constructor(
     private sensorService: SensorService,
-    private router: Router,
     private navigationService: NavigationService
   ) {
     this.soilMoistureSensors = [];
@@ -66,13 +64,5 @@ export class SensorsComponent {
         };
         this.temperatureSensors.push(tempSensor);
     }
-  }
-
-  onSensorClick(sensor: any) {
-    this.router.navigate(['/sensor-details'], {
-      queryParams: {
-        sensor: sensor
-      },
-    });
   }
 }
